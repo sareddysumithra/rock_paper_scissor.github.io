@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ post.title }}</h2>
+<p class="text-muted">By {{ post.author.username }} on {{ post.date_posted.strftime('%Y-%m-%d') }}</p>
+<p>{{ post.content }}</p>
+
+<hr>
+<h4>Comments</h4>
+{% if current_user.is_authenticated %}
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="mb-3">
+            {{ form.content.label(class="form-label") }}
+            {{ form.content(class="form-control", rows=3) }}
+        </div>
+        {{ form.submit(class="btn btn-primary") }}
+    </form>
+    <hr>
+{% else %}
+    <p><a href="{{ url_for('login') }}">Login</a> to comment.</p>
+{% endif %}
+
+{% for comment in comments %}
+    <div class="mb-2">
+        <p>{{ comment.content }}</p>
+        <small class="text-muted">By {{ comment.user.username }} on {{ comment.date_posted.strftime('%Y-%m-%d %H:%M') }}</small>
+        <hr>
+    </div>
+{% else %}
+    <p>No comments yet.</p>
+{% endfor %}
+{% endblock %}

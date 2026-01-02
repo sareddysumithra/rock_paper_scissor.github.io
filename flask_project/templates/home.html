@@ -1,0 +1,17 @@
+
+<h1>Recent Posts</h1>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <h4 class="card-title">
+                <a href="{{ url_for('view_post', post_id=post.id) }}">{{ post.title }}</a>
+            </h4>
+            <p class="card-text">
+                {{ post.content[:100] }}...
+                <br><small class="text-muted">By {{ post.author.username }} on {{ post.date_posted.strftime('%d %b %Y') }}</small>
+            </p>
+        </div>
+    </div>
+
+    <p>No posts yet.</p>
+

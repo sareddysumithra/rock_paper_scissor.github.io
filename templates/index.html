@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rock Paper Scissors</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game">
+    <h1>Rock Paper Scissors</h1>
+
+    <!-- SCORE BOARD (NEAT ORDER) -->
+    <div class="score">
+        <p><strong>You</strong> : <span id="userScore">0</span></p>
+        <p><strong>Computer</strong> : <span id="computerScore">0</span></p>
+        <p><strong>Draws</strong> : <span id="drawScore">0</span></p>
+        <hr>
+        <p><strong>Win Rate</strong> : <span id="winRate">0%</span></p>
+    </div>
+
+    <div class="buttons">
+        
+        <button onclick="play('rock')">
+            <i class="fa-solid fa-hand-back-fist icon"></i> Rock
+        </button>
+
+        <button onclick="play('paper')">
+            <i class="fa-solid fa-hand icon"></i> Paper
+        </button>
+
+        <button onclick="play('scissors')">
+            <i class="fa-solid fa-hand-scissors icon"></i> Scissors
+        </button>
+    </div>
+
+    <p id="user"></p>
+    <p id="computer"></p>
+    <h2 id="result"></h2>
+
+    <button onclick="resetGame()">Reset Game</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
